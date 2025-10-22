@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Amazon</title>
+</head>
+<body>
+<h1>Página de ventas online</h1>
+<form action="/crearUsuario" method="post">
+    <input type="text" placeholder="Nombre" name="nombre">
+    <input type="date" name="fecha" placeholder="fecha nacimiento">
+    <button type="submit">Crear Usuario</button>
+</form>
+
+<form action="/crearProducto" method="post">
+    <input type="text" placeholder="Nombre Producto" name="nombre">
+    <input type="number" name="precio" placeholder="precio">
+    <select name="conservacion">
+        <option type="radio" name="conservacion" value="Nuevo">Nuevo</option>
+        <option type="radio" name="conservacion" value="Bueno">Bueno</option>
+        <option type="radio" name="conservacion" value="Gastado">Gastado</option>
+    </select>
+    <button type="submit">Crear Producto</button>
+</form>
+<a href="/ordenar">Ordenar Productos</a>
+<form action="/filtrar">
+    <input type="text" placeholder="Buscar" name="filtrar">
+    <button type="submit">Enviar</button>
+</form>
+<h1>Aquí se mostrarán los productos</h1>
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Nombre</td>
+        <td>Precio</td>
+        <td>Conservacion</td>
+    </tr>
+    <tr th:each="producto : ${productos}">
+        <td th:text="${producto.id}"></td>
+        <td th:text="${producto.nombre}"></td>
+        <td th:text="${producto.precio}"></td>
+        <td th:text="${producto.conservacion}"></td>
+    </tr>
+</table>
+</body>
+</html>
